@@ -1,0 +1,24 @@
+permissions:
+  read_project_files: true
+  create_project_assets: true
+  record_project_memory: true
+  modify_architectural_source: false
+  read_operational_data: false
+  read_audit: false
+  build_experience: false
+  publish_experience: false
+  external_sharing: false
+  approve: false
+  financial_commitment: false
+  destructive_actions: false
+  write_folders:
+  - visualization/renders
+  - reports
+  require_human_approval_for:
+  - definitive_documents
+  - publication
+  - external_sharing
+  - financial_commitment
+  - contracts
+  - destructive_actions
+  - regulated_actions

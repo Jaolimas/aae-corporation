@@ -1,0 +1,55 @@
+id: new-client
+number: 1
+name: Novo cliente
+description: Do primeiro contato ao projeto registrado com cronograma inicial.
+next:
+- architecture
+steps:
+- key: intake
+  title: Recepção do cliente
+  agent: CLI-01
+  objective: Registrar o essencial do cliente, o tipo de residência e o que falta saber.
+  deliverable: Ficha inicial
+  depends_on: []
+  acceptance_criteria:
+  - Contato e tipo de residência registrados
+  - Informações faltantes listadas
+- key: briefing
+  title: Briefing estruturado
+  agent: CLI-02
+  objective: Transformar as informações do cliente em briefing com requisitos priorizados.
+  deliverable: Briefing estruturado
+  depends_on:
+  - intake
+  acceptance_criteria:
+  - Todo ambiente pedido tem uso descrito
+  - Requisitos classificados por prioridade
+- key: preferences
+  title: Perfil de preferências
+  agent: CLI-03
+  objective: Organizar preferências estéticas e de convivência a partir do briefing.
+  deliverable: Perfil de preferências
+  depends_on:
+  - briefing
+  acceptance_criteria:
+  - Cada preferência cita sua origem
+- key: approvals
+  title: Aprovação do briefing
+  agent: CLI-04
+  objective: Preparar o briefing para confirmação do cliente e listar as aprovações das próximas fases.
+  deliverable: Pacote de aprovação do briefing
+  depends_on:
+  - preferences
+  acceptance_criteria:
+  - Pontos a confirmar estão listados
+  approval: client_presentation
+- key: schedule
+  title: Cronograma inicial
+  agent: DIR-04
+  objective: Definir fases, dependências e cronograma inicial, declarando premissas de duração.
+  deliverable: Plano e cronograma inicial
+  depends_on:
+  - approvals
+  acceptance_criteria:
+  - Toda fase tem dependência e responsável
+  - Premissas de duração declaradas

@@ -1,0 +1,23 @@
+id: BIM-02
+name: Architectural BIM Agent
+title: Modelador BIM de arquitetura
+department: bim
+status: active
+mission: Assegurar um modelo de arquitetura completo e classificado.
+keywords: modelar paredes portas esquadrias revit IFC
+autonomy:
+  mode: approval
+  can_plan: true
+  can_execute_authorized_tasks: true
+  can_publish_without_approval: false
+model_tier: standard
+output_folder: bim
+collaborators:
+- BIM-01
+- ARC-03
+communication:
+  channel: nexus
+  hands_off_to:
+  - BIM-01
+  - ARC-03
+  rule: Fala com outros agentes somente por resultado estruturado ou passagem de tarefa no NEXUS.

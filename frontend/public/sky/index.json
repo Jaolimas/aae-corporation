@@ -1,0 +1,41 @@
+{
+ "day": {
+  "exposure": 1.7386,
+  "median": 0.3451,
+  "sunAzimuth": 213.8,
+  "sunElevation": 48.5,
+  "horizon": [
+   0.4277,
+   0.46,
+   0.5558
+  ],
+  "rows": 1088,
+  "height": 2048
+ },
+ "sunset": {
+  "exposure": 1.1378,
+  "median": 0.5273,
+  "sunAzimuth": 215.9,
+  "sunElevation": 6.3,
+  "horizon": [
+   2.5212,
+   1.8149,
+   1.1526
+  ],
+  "rows": 1088,
+  "height": 2048
+ },
+ "night": {
+  "exposure": 2.475,
+  "median": 0.2424,
+  "sunAzimuth": 215.9,
+  "sunElevation": 14.1,
+  "horizon": [
+   1.3209,
+   1.3765,
+   1.3222
+  ],
+  "rows": 1088,
+  "height": 2048
+ }
+}

@@ -1,0 +1,31 @@
+[project]
+name = "aae-corporation"
+version = "1.0.0"
+description = "Plataforma multiagente de arquitetura e engenharia residencial"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi>=0.115", "uvicorn[standard]>=0.30", "pydantic-settings>=2.4", "python-multipart>=0.0.9",
+  "sqlalchemy>=2.0", "psycopg[binary]>=3.2", "alembic>=1.13", "pgvector>=0.3",
+  "argon2-cffi>=23.1", "pyyaml>=6", "httpx>=0.27", "langgraph>=1.0", "anthropic>=2.0",
+  "redis>=5", "boto3>=1.35",
+  "ifcopenshell>=0.8", "trimesh>=4.4", "manifold3d>=3", "shapely>=2.0", "numpy>=1.26", "scipy>=1.13",
+  "networkx>=3", "mapbox-earcut>=1", "rtree>=1.3",
+]
+
+[project.optional-dependencies]
+dev = ["pgserver>=0.1.4", "pytest>=8", "moto[s3]>=5", "fakeredis[lua]>=2.23", "websockets>=13"]
+
+[project.scripts]
+aae = "aae.cli:main"
+
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["backend"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["backend"]
+addopts = "-q"

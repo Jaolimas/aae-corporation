@@ -1,0 +1,92 @@
+id: architecture
+number: 2
+name: Desenvolvimento arquitetônico
+description: Do terreno à arquitetura aprovada.
+next:
+- engineering
+- interiors
+steps:
+- key: site
+  title: Análise do terreno
+  agent: ARC-05
+  objective: Diagnosticar condicionantes e comparar posições de implantação.
+  deliverable: Diagnóstico e implantação
+  depends_on: []
+  acceptance_criteria:
+  - Cada condicionante tem fonte
+  - Dados ausentes do terreno listados
+- key: concept
+  title: Conceito arquitetônico
+  agent: ARC-02
+  objective: Formular o partido e a setorização a partir do briefing e do terreno.
+  deliverable: Conceito arquitetônico
+  depends_on:
+  - site
+  acceptance_criteria:
+  - Requisitos essenciais do briefing atendidos
+- key: plans
+  title: Plantas
+  agent: ARC-03
+  objective: Desenvolver a organização dos pavimentos e o quadro de áreas.
+  deliverable: Especificação de plantas e áreas
+  depends_on:
+  - concept
+  acceptance_criteria:
+  - Todos os ambientes do programa aparecem
+  - Soma das áreas confere
+- key: facades
+  title: Fachadas
+  agent: ARC-04
+  objective: Desenvolver fachadas coerentes com planta, orientação e conceito.
+  deliverable: Proposta de fachadas
+  depends_on:
+  - plans
+  acceptance_criteria:
+  - Aberturas correspondem aos ambientes
+- key: landscape
+  title: Paisagismo
+  agent: ARC-06
+  objective: Propor áreas externas e plantio preliminar.
+  deliverable: Proposta paisagística
+  depends_on:
+  - concept
+  acceptance_criteria:
+  - Toda área externa tem uso
+- key: docs
+  title: Documentação
+  agent: ARC-07
+  objective: Organizar documentos e apontar inconsistências.
+  deliverable: Índice e relatório de consistência
+  depends_on:
+  - plans
+  - facades
+  - landscape
+  acceptance_criteria:
+  - Versões identificadas
+- key: review
+  title: Revisão geral
+  agent: ARC-01
+  objective: Revisar o conjunto quanto a requisitos, circulação e coerência.
+  deliverable: Parecer de revisão
+  depends_on:
+  - docs
+  acceptance_criteria:
+  - Achados têm local e gravidade
+- key: client
+  title: Apresentação ao cliente
+  agent: CLI-04
+  objective: Preparar a apresentação da arquitetura para decisão do cliente.
+  deliverable: Pacote de apresentação
+  depends_on:
+  - review
+  acceptance_criteria:
+  - Versões e mudanças listadas
+  approval: client_presentation
+- key: final
+  title: Aprovação do projeto definitivo
+  executor: human
+  objective: Validar a arquitetura como base definitiva das próximas disciplinas.
+  deliverable: Decisão registrada por profissional habilitado
+  depends_on:
+  - client
+  approval: architectural_final

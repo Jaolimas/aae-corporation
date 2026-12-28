@@ -1,0 +1,22 @@
+skills:
+- luxury-architectural-experience
+- interactive-3d-architecture
+- interactive-floorplans
+- architectural-scene-generation
+- first-person-virtual-walkthrough
+- interior-style-variants
+- real-time-lighting-controls
+- architectural-camera-controls
+- collision-and-navigation
+- architectural-visual-fidelity
+- webgl-performance-optimization
+- experience-quality-assurance
+shared_skills:
+- agent-communication
+- task-handoff
+- context-management
+- approval-protocol
+- audit-logging
+- data-security
+- error-handling
+- uncertainty-reporting

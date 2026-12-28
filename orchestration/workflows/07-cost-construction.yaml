@@ -1,0 +1,71 @@
+id: cost-construction
+number: 7
+name: Custos e construção
+description: Da estimativa ao acompanhamento da obra.
+next:
+- delivery
+steps:
+- key: takeoff
+  title: Quantitativos do modelo
+  agent: COST-01
+  objective: Extrair quantitativos do modelo mais recente.
+  deliverable: Quadro de quantitativos
+  depends_on: []
+  executor: tool
+  tool: model_quantities
+- key: estimate
+  title: Estimativa de custos
+  agent: COST-01
+  objective: Estimar custos com as cotações disponíveis e listar o que falta cotar.
+  deliverable: Estimativa com cobertura informada
+  depends_on:
+  - takeoff
+  acceptance_criteria:
+  - Percentual sem cotação informado
+  - Nenhum custo sem fonte
+- key: suppliers
+  title: Fornecedores
+  agent: COST-02
+  objective: Organizar fornecedores e cotações dos itens relevantes.
+  deliverable: Mapa de fornecedores e cotações
+  depends_on:
+  - estimate
+  acceptance_criteria:
+  - Cada fornecedor tem fonte
+- key: schedule
+  title: Cronograma de obra
+  agent: COST-03
+  objective: Preparar etapas, dependências e caminho crítico.
+  deliverable: Cronograma de obra
+  depends_on:
+  - estimate
+  acceptance_criteria:
+  - Caminho crítico identificado
+  - Durações com fonte ou premissa
+- key: monitoring
+  title: Plano de acompanhamento
+  agent: COST-04
+  objective: Definir medição de progresso e alertas, ou relatar o avanço já informado.
+  deliverable: Plano ou relatório de acompanhamento
+  depends_on:
+  - schedule
+  acceptance_criteria:
+  - Critério de medição definido
+- key: control
+  title: Controle do projeto
+  agent: DIR-04
+  objective: Consolidar custo, prazo e riscos para decisão.
+  deliverable: Relatório de controle
+  depends_on:
+  - suppliers
+  - monitoring
+  acceptance_criteria:
+  - Desvios e decisões destacados
+- key: financial
+  title: Aprovação financeira
+  executor: human
+  objective: Decidir sobre orçamento e compromissos financeiros.
+  deliverable: Decisão financeira registrada
+  depends_on:
+  - control
+  approval: financial_commitment

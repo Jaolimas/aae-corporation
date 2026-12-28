@@ -1,0 +1,17 @@
+**/node_modules
+**/.next
+**/.next-pacote
+dist
+**/__pycache__
+**/*.pyc
+**/.env*
+!.env.example
+**/*.egg-info
+**/*.tsbuildinfo
+.venv
+.claude
+.pytest_cache
+storage
+backups
+tests
+docs

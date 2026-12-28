@@ -1,0 +1,13 @@
+skills:
+- electrical-design
+- electrical-load-analysis
+- electrical-documentation
+shared_skills:
+- agent-communication
+- task-handoff
+- context-management
+- approval-protocol
+- audit-logging
+- data-security
+- error-handling
+- uncertainty-reporting

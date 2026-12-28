@@ -1,0 +1,11 @@
+tools:
+- project_read
+- files_list
+- files_read
+- memory_search
+- memory_record
+- document_write
+- input_request
+- approval_request
+- handoff_request
+- audit_query

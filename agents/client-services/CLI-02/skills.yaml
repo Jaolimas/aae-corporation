@@ -1,0 +1,14 @@
+skills:
+- architectural-briefing
+- requirement-engineering
+- preference-analysis
+- visual-reference-analysis
+shared_skills:
+- agent-communication
+- task-handoff
+- context-management
+- approval-protocol
+- audit-logging
+- data-security
+- error-handling
+- uncertainty-reporting

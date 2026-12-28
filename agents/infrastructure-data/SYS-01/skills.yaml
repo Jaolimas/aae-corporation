@@ -1,0 +1,13 @@
+skills:
+- infrastructure-management
+- docker-operations
+- system-monitoring
+shared_skills:
+- agent-communication
+- task-handoff
+- context-management
+- approval-protocol
+- audit-logging
+- data-security
+- error-handling
+- uncertainty-reporting

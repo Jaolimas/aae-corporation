@@ -1,0 +1,63 @@
+id: interiors
+number: 4
+name: Design de interiores
+description: Da direção estética à aprovação do cliente.
+next:
+- experience
+steps:
+- key: direction
+  title: Direção estética
+  agent: INT-01
+  objective: Definir princípios e paleta-mãe a partir das preferências.
+  deliverable: Guia de direção estética
+  depends_on: []
+  acceptance_criteria:
+  - Princípios citam preferências do cliente
+- key: rooms
+  title: Projeto dos ambientes
+  agent: INT-02
+  objective: Desenvolver ambientes, layout e paletas.
+  deliverable: Proposta por ambiente
+  depends_on:
+  - direction
+  acceptance_criteria:
+  - Ambientes principais contemplados
+  - Passagens verificadas ou pendentes
+- key: materials
+  title: Materiais
+  agent: INT-03
+  objective: Pesquisar e especificar materiais e acabamentos.
+  deliverable: Caderno de materiais
+  depends_on:
+  - rooms
+  acceptance_criteria:
+  - Limitações de cada material informadas
+- key: furniture
+  title: Mobiliário
+  agent: INT-04
+  objective: Desenvolver mobiliário e marcenaria.
+  deliverable: Estudo de mobiliário
+  depends_on:
+  - rooms
+  acceptance_criteria:
+  - Medidas conferidas com o ambiente
+- key: visuals
+  title: Visualizações internas
+  agent: VIS-03
+  objective: Especificar cenas internas para apresentação.
+  deliverable: Especificação de cenas internas
+  depends_on:
+  - materials
+  - furniture
+  acceptance_criteria:
+  - Toda luz tem fonte no projeto
+- key: client
+  title: Aprovação dos interiores
+  agent: CLI-04
+  objective: Preparar a proposta de interiores para decisão do cliente.
+  deliverable: Pacote de aprovação
+  depends_on:
+  - visuals
+  acceptance_criteria:
+  - Itens a decidir estão listados
+  approval: client_presentation

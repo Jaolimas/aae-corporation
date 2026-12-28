@@ -1,0 +1,79 @@
+id: experience
+number: 6
+name: Experiência arquitetônica interativa
+description: Do modelo aprovado à experiência publicada.
+next:
+- delivery
+steps:
+- key: direction
+  title: Direção visual
+  agent: VIS-01
+  objective: Definir a linguagem visual e o que a apresentação precisa mostrar.
+  deliverable: Plano de visualização
+  depends_on: []
+  acceptance_criteria:
+  - Cada vista tem propósito
+- key: exterior
+  title: Visualizações externas
+  agent: VIS-02
+  objective: Especificar cenas externas quando necessárias.
+  deliverable: Especificação de cenas externas
+  depends_on:
+  - direction
+  acceptance_criteria:
+  - Posição do sol é possível no local ou está pendente
+- key: interior
+  title: Visualizações internas
+  agent: VIS-03
+  objective: Especificar cenas internas.
+  deliverable: Especificação de cenas internas
+  depends_on:
+  - direction
+  acceptance_criteria:
+  - Luzes têm fonte no projeto
+- key: analysis
+  title: Análise dos arquivos
+  agent: VIS-04
+  objective: Receber o modelo aprovado e verificar se tem os dados necessários.
+  deliverable: Diagnóstico do modelo
+  depends_on: []
+  executor: tool
+  tool: model_inspect
+- key: build
+  title: Plantas, modelo 3D, passeio, estilos e controles
+  agent: VIS-04
+  objective: Gerar a experiência completa a partir do modelo e executar os testes automáticos.
+  deliverable: Experiência versionada e relatório de fidelidade
+  depends_on:
+  - analysis
+  executor: tool
+  tool: experience_build
+- key: quality
+  title: Verificação da experiência
+  agent: QA-01
+  objective: Verificar relatório de fidelidade, navegação, estilos e controles.
+  deliverable: Relatório de qualidade da experiência
+  depends_on:
+  - build
+  - exterior
+  - interior
+  acceptance_criteria:
+  - Resultado de cada teste automático comentado
+- key: client
+  title: Aprovação do cliente
+  agent: CLI-04
+  objective: Preparar a apresentação da experiência para decisão do cliente.
+  deliverable: Pacote de aprovação
+  depends_on:
+  - quality
+  acceptance_criteria:
+  - Aviso de fidelidade incluído
+  approval: client_presentation
+- key: publish
+  title: Publicação
+  executor: human
+  objective: Autorizar a publicação da experiência para o cliente do projeto.
+  deliverable: Experiência publicada
+  depends_on:
+  - client
+  approval: publication

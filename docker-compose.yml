@@ -1,0 +1,73 @@
+# Uso: copie .env.example para .env, preencha POSTGRES_PASSWORD, REDIS_PASSWORD e AAE_SETUP_TOKEN, e rode "docker compose up -d --build".
+name: aae
+x-app: &app
+  build: { context: ., dockerfile: infrastructure/docker/api.Dockerfile }
+  image: aae-api
+  restart: unless-stopped
+  env_file: .env
+  environment: &env
+    AAE_ENV: production
+    DATABASE_URL: postgresql://aae:${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}@postgres:5432/aae
+    REDIS_URL: redis://:${REDIS_PASSWORD:?defina REDIS_PASSWORD no .env}@redis:6379/0
+    AAE_ALLOWED_ORIGINS: https://${SITE_ADDRESS:-localhost}
+    AAE_EMBEDDED_WORKER: "false"
+    AAE_SETUP_TOKEN: ${AAE_SETUP_TOKEN:?defina AAE_SETUP_TOKEN no .env}
+    STORAGE_ROOT: /data/storage
+    BACKUP_DIR: /data/backups
+    PG_BIN: ""
+  volumes: [storage:/data/storage, backups:/data/backups]
+  networks: [internal, edge]
+  security_opt: ["no-new-privileges:true"]
+  logging: &logs { driver: json-file, options: { max-size: 20m, max-file: "5" } }
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    environment: { POSTGRES_USER: aae, POSTGRES_DB: aae, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?}" }
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U aae -d aae"], interval: 5s, timeout: 3s, retries: 20 }
+    networks: [internal]
+    logging: *logs
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD:?}", "--save", "", "--appendonly", "no"]
+    networks: [internal]
+    logging: *logs
+  api:
+    <<: *app
+    depends_on: { postgres: { condition: service_healthy }, redis: { condition: service_started } }
+    healthcheck: { test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/api/health"], interval: 10s, timeout: 5s, retries: 12, start_period: 40s }
+  worker:
+    <<: *app
+    command: ["aae", "worker"]
+    stop_grace_period: 2m
+    depends_on: { api: { condition: service_healthy } }
+  web:
+    build: { context: ., dockerfile: infrastructure/docker/web.Dockerfile }
+    restart: unless-stopped
+    depends_on: { api: { condition: service_healthy } }
+    networks: [edge]
+    logging: *logs
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment: { SITE_ADDRESS: "${SITE_ADDRESS:-localhost}" }
+    ports: ["80:80", "443:443"]
+    volumes: ["./infrastructure/docker/Caddyfile:/etc/caddy/Caddyfile:ro", "caddy:/data"]
+    depends_on: [web, api]
+    networks: [edge]
+    logging: *logs
+  # Modelos locais, sem enviar dados para fora: docker compose --profile local-ai up -d, com OLLAMA_BASE_URL=http://ollama:11434
+  ollama:
+    image: ollama/ollama
+    profiles: [local-ai]
+    restart: unless-stopped
+    volumes: [ollama:/root/.ollama]
+    networks: [internal, edge]
+
+networks:
+  internal: { internal: true }
+  edge: {}
+volumes: { pgdata: {}, storage: {}, backups: {}, caddy: {}, ollama: {} }

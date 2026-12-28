@@ -1,0 +1,14 @@
+skills:
+- exterior-rendering
+- photorealistic-rendering
+- environment-creation
+- architectural-photography
+shared_skills:
+- agent-communication
+- task-handoff
+- context-management
+- approval-protocol
+- audit-logging
+- data-security
+- error-handling
+- uncertainty-reporting

@@ -1,0 +1,107 @@
+id: engineering
+number: 3
+name: Engenharia
+description: Estudos das disciplinas até a validação por profissional habilitado.
+next:
+- bim
+steps:
+- key: coordination
+  title: Coordenação das disciplinas
+  agent: ENG-01
+  objective: Definir versão base, interfaces e ordem de trabalho.
+  deliverable: Matriz de interfaces
+  depends_on: []
+  acceptance_criteria:
+  - Toda interface tem responsável
+- key: structure
+  title: Estrutura
+  agent: ENG-02
+  objective: Preparar estudo e dados para o cálculo estrutural.
+  deliverable: Estudo estrutural preliminar
+  depends_on:
+  - coordination
+  acceptance_criteria:
+  - Vãos e cargas especiais listados
+  - Dados ausentes para o cálculo listados
+  tier: advanced
+- key: electrical
+  title: Elétrica
+  agent: ENG-03
+  objective: Estudar pontos, circuitos e cargas.
+  deliverable: Estudo elétrico preliminar
+  depends_on:
+  - coordination
+  acceptance_criteria:
+  - Potências têm fonte ou estão pendentes
+- key: plumbing
+  title: Hidráulica
+  agent: ENG-04
+  objective: Estudar água, esgoto, pluvial e prumadas.
+  deliverable: Estudo hidráulico preliminar
+  depends_on:
+  - coordination
+  acceptance_criteria:
+  - Prumadas têm espaço definido ou pendente
+- key: hvac
+  title: Climatização
+  agent: ENG-05
+  objective: Estudar sistemas, zonas e espaços técnicos.
+  deliverable: Estudo de climatização
+  depends_on:
+  - coordination
+  acceptance_criteria:
+  - Acesso e dreno de cada equipamento tratados
+- key: lighting
+  title: Iluminação
+  agent: ENG-06
+  objective: Definir conceito luminotécnico, circuitos e cenas.
+  deliverable: Conceito luminotécnico
+  depends_on:
+  - electrical
+  acceptance_criteria:
+  - Todo circuito tem comando
+- key: automation
+  title: Automação
+  agent: ENG-07
+  objective: Definir funções automatizadas e integração.
+  deliverable: Conceito de automação
+  depends_on:
+  - electrical
+  - lighting
+  - hvac
+  acceptance_criteria:
+  - Funções essenciais operam sem internet
+- key: systems
+  title: Sistemas complementares
+  agent: ENG-08
+  objective: Coordenar sistemas especiais e desempenho.
+  deliverable: Mapa de sistemas
+  depends_on:
+  - structure
+  - plumbing
+  - hvac
+  acceptance_criteria:
+  - Sistemas têm espaço e acesso
+- key: compliance
+  title: Requisitos normativos
+  agent: QA-02
+  objective: Montar a matriz de exigências e pendências para validação.
+  deliverable: Matriz de conformidade
+  depends_on:
+  - structure
+  - electrical
+  - plumbing
+  - hvac
+  - lighting
+  - automation
+  - systems
+  acceptance_criteria:
+  - Toda norma tem estado de confirmação
+- key: validation
+  title: Validação por profissional habilitado
+  executor: human
+  objective: Validar e aprovar os documentos técnicos de engenharia.
+  deliverable: Decisão com registro profissional
+  depends_on:
+  - compliance
+  approval: engineering_final

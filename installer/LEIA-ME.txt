@@ -1,0 +1,11 @@
+AAE Corporation para Windows
+
+1. Extraia esta pasta: clique com o botão direito no ZIP e escolha "Extrair tudo".
+2. Abra "Instalar AAE Corporation.exe" e clique em Instalar.
+   O programa ainda não tem assinatura digital, então o Windows pode mostrar
+   "O Windows protegeu o computador". Só continue se você baixou o arquivo da
+   página oficial do projeto: clique em "Mais informações" e "Executar assim mesmo".
+3. Abra o programa e entre com a sua conta no Claude Code.
+
+Precisa de Windows 10 ou 11 de 64 bits, do Claude Code e de uma conta que dê
+acesso a ele. O guia completo está na página do projeto, em docs/INSTALACAO.md.

@@ -1,0 +1,104 @@
+id: delivery
+number: 8
+name: Entrega final
+description: Consolidação, auditoria, aprovação e pacote de entrega.
+next: []
+steps:
+- key: docs
+  title: Documentação
+  agent: ARC-07
+  objective: Organizar a documentação final e apontar o que falta.
+  deliverable: Índice final
+  depends_on: []
+  acceptance_criteria:
+  - Todo documento tem versão e estado
+- key: models
+  title: Modelos
+  agent: BIM-01
+  objective: Consolidar os modelos vigentes.
+  deliverable: Registro de modelos
+  depends_on: []
+  acceptance_criteria:
+  - Uma versão vigente por disciplina
+- key: visuals
+  title: Visualizações
+  agent: VIS-01
+  objective: Consolidar as visualizações aprovadas.
+  deliverable: Índice de visualizações
+  depends_on: []
+  acceptance_criteria:
+  - Imagens correspondem à versão final
+- key: experience
+  title: Experiência interativa
+  agent: VIS-04
+  objective: Confirmar a versão final da experiência e suas limitações.
+  deliverable: Ficha da experiência final
+  depends_on: []
+  acceptance_criteria:
+  - Versão e classificação de fidelidade informadas
+- key: budget
+  title: Orçamento
+  agent: COST-01
+  objective: Consolidar o orçamento e sua cobertura.
+  deliverable: Orçamento consolidado
+  depends_on: []
+  acceptance_criteria:
+  - Itens sem cotação listados
+- key: planning
+  title: Planejamento
+  agent: COST-03
+  objective: Consolidar o planejamento de obra.
+  deliverable: Planejamento consolidado
+  depends_on: []
+  acceptance_criteria:
+  - Caminho crítico informado
+- key: quality
+  title: Controle de qualidade
+  agent: QA-01
+  objective: Verificar o conjunto contra o escopo.
+  deliverable: Relatório final de qualidade
+  depends_on:
+  - docs
+  - models
+  - visuals
+  - experience
+  - budget
+  - planning
+  acceptance_criteria:
+  - Cada critério tem evidência
+- key: audit
+  title: Auditoria
+  agent: QA-03
+  objective: Auditar versões, aprovações e rastreabilidade.
+  deliverable: Relatório de auditoria
+  depends_on:
+  - quality
+  acceptance_criteria:
+  - Constatações têm evidência
+- key: client
+  title: Aprovação final
+  agent: CLI-04
+  objective: Preparar a aprovação final do cliente.
+  deliverable: Pacote de aprovação final
+  depends_on:
+  - audit
+  acceptance_criteria:
+  - Pendências declaradas
+  approval: client_presentation
+- key: technical
+  title: Liberação técnica
+  executor: human
+  objective: Marcar os entregáveis como tecnicamente aprovados.
+  deliverable: Decisão com registro profissional
+  depends_on:
+  - client
+  approval: technical_document
+- key: package
+  title: Pacote de entrega
+  agent: ARC-07
+  executor: tool
+  tool: delivery_package
+  objective: Gerar o pacote com os documentos aprovados, a experiência e o índice.
+  deliverable: Arquivo ZIP com índice
+  depends_on:
+  - technical

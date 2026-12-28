@@ -1,0 +1,72 @@
+id: bim
+number: 5
+name: BIM e compatibilização
+description: Modelos coordenados e conflitos resolvidos.
+next:
+- experience
+- cost-construction
+steps:
+- key: standards
+  title: Padrões BIM
+  agent: BIM-01
+  objective: Definir padrão, usos e responsabilidades dos modelos.
+  deliverable: Plano e padrão BIM
+  depends_on: []
+  acceptance_criteria:
+  - Nomenclatura e nível de informação definidos
+- key: architecture
+  title: Modelo de arquitetura
+  agent: BIM-02
+  objective: Verificar o modelo de arquitetura e listar correções.
+  deliverable: Relatório do modelo de arquitetura
+  depends_on:
+  - standards
+  acceptance_criteria:
+  - Pavimentos, ambientes e vãos contados
+- key: structure
+  title: Modelo de estrutura
+  agent: BIM-03
+  objective: Verificar o modelo estrutural contra a arquitetura.
+  deliverable: Relatório do modelo estrutural
+  depends_on:
+  - standards
+  acceptance_criteria:
+  - Eixos e níveis comparados
+- key: mep
+  title: Modelo de instalações
+  agent: BIM-04
+  objective: Verificar os modelos de instalações.
+  deliverable: Relatório de instalações
+  depends_on:
+  - standards
+  acceptance_criteria:
+  - Lacunas de conexão e acesso listadas
+- key: clash
+  title: Detecção de interferências
+  agent: BIM-05
+  objective: Detectar interferências no modelo mais recente.
+  deliverable: Relatório de interferências
+  depends_on:
+  - architecture
+  - structure
+  - mep
+  executor: tool
+  tool: model_clash
+- key: fixes
+  title: Correção dos conflitos
+  agent: ENG-01
+  objective: Distribuir conflitos aos departamentos responsáveis e consolidar as correções.
+  deliverable: Plano de correção por responsável
+  depends_on:
+  - clash
+  acceptance_criteria:
+  - Todo conflito tem responsável e ação
+- key: quality
+  title: Verificação dos entregáveis
+  agent: QA-01
+  objective: Verificar modelos e conflitos após as correções.
+  deliverable: Relatório de qualidade
+  depends_on:
+  - fixes
+  acceptance_criteria:
+  - Cada critério tem evidência
