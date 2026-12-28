@@ -1,0 +1,44 @@
+LICENÇA DE USO DO AAE CORPORATION
+
+Copyright (c) 2026 Jaolimas. Todos os direitos reservados.
+
+1. O que você pode fazer
+   a) Baixar, instalar e usar o programa, sem custo, inclusive no seu trabalho
+      e em projetos para os seus clientes.
+   b) Ler o código publicado, para conhecer o programa e avaliar sua segurança.
+   c) Fazer cópias de segurança para uso próprio.
+
+2. O que depende de autorização por escrito do titular
+   a) Copiar, modificar ou reutilizar o código, no todo ou em parte.
+   b) Redistribuir, vender, alugar ou sublicenciar o programa ou o código.
+   c) Oferecer o programa a terceiros como serviço.
+   d) Usar o nome AAE Corporation em outro produto.
+
+3. O que você cria
+   Os projetos, documentos e imagens que você produz com o programa são seus,
+   respeitados os direitos de terceiros. O titular não reivindica direitos
+   sobre eles.
+
+4. Componentes de terceiros
+   Esta licença não se aplica a componentes de terceiros, que seguem as
+   próprias licenças e não têm nenhum direito restringido por este texto. Eles
+   estão listados em docs/CREDITOS.md e, no programa instalado, em
+   LICENCAS-DE-TERCEIROS.txt. Quando uma dessas licenças exigir, como a LGPL,
+   você pode substituir o componente e fazer a engenharia reversa necessária
+   para depurar essa substituição.
+
+5. GitHub
+   A publicação no GitHub concede aos usuários do serviço apenas os direitos
+   previstos nos termos dele, como ver o repositório e criar um fork dentro da
+   plataforma.
+
+6. Sem garantia
+   O programa é fornecido no estado em que se encontra, sem garantias, na
+   medida permitida por lei. Os resultados são preliminares e não substituem
+   projeto executivo nem a responsabilidade técnica de profissional habilitado.
+   Na medida permitida por lei, o titular não responde por danos decorrentes
+   do uso.
+
+7. Lei aplicável
+   Aplica-se a lei brasileira. Nada aqui reduz direitos que a lei garante e que
+   não podem ser afastados por contrato.

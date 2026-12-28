@@ -69,6 +69,10 @@ A lista completa, com o que foi e o que não foi testado, está no [relatório](
 | Ver o que foi testado | [Relatório](docs/RELATORIO.md) |
 | Conferir licenças de imagens e componentes | [Créditos](docs/CREDITOS.md) |
 
+## Licença
+
+Todos os direitos reservados. Você pode baixar e usar o programa sem custo, inclusive no trabalho, e o que criar com ele é seu. Copiar, modificar, redistribuir ou vender o código ou o programa depende de autorização por escrito. Veja o [texto completo](LICENSE). Componentes de terceiros seguem as próprias licenças, listadas em [Créditos](docs/CREDITOS.md).
+
 ## Aviso
 
 Projeto independente. Não é produto da Anthropic, da Apple nem da Autodesk, e não tem apoio delas. Claude e Claude Code são marcas da Anthropic. O uso do Claude Code segue os termos da Anthropic aceitos por você.

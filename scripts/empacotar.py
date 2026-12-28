@@ -111,6 +111,7 @@ def main() -> None:
     app.mkdir(parents=True)
     for d in ("agents", "skills", "orchestration", "backend"):
         shutil.copytree(ROOT / d, app / d, ignore=NO_CACHE)
+    shutil.copy2(ROOT / "LICENSE", app / "LICENCA.txt")
     python(app)
     site(app)
     csc(app / "AAE Corporation.exe", "Programa.cs")
